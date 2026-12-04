@@ -178,10 +178,11 @@ Conventions :
 
 ### Bonus
 
-- [x] **B1 — Reconnexion automatique** : `localStorage` côté client,
-      `participant:resume` avec réservation du pseudo pendant 5 minutes
-      (`disconnectedParticipants` + TTL), restitution de la salle, du sondage,
-      des résultats et du choix déjà voté.
+- [x] **B1 — Reconnexion automatique** : `localStorage` côté client
+      (`pseudo`, `room`, `pollId`, `choice`), `participant:resume` avec
+      réservation du pseudo pendant 5 minutes (`disconnectedParticipants` +
+      TTL), restitution de la salle, du sondage, des résultats et du choix déjà
+      voté.
 - [x] **B2 — Durée de sondage** : champ `duration` optionnel à l'ouverture,
       `endsAt` sur le sondage, `poll:tick` chaque seconde, clôture automatique.
 - [x] **B3 — Dashboard animateur** : `animator:subscribe` +

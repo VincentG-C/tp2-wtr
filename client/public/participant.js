@@ -102,6 +102,8 @@
       return {
         pseudo: parsed.pseudo,
         room: typeof parsed.room === "string" ? parsed.room : null,
+        pollId: typeof parsed.pollId === "number" ? parsed.pollId : null,
+        choice: typeof parsed.choice === "string" ? parsed.choice : null,
       };
     } catch (error) {
       return null;
@@ -112,14 +114,27 @@
     if (me === null) {
       return;
     }
-    localStorage.setItem(
-      STORAGE_KEY,
-      JSON.stringify({ pseudo: me, room: myRoom })
-    );
+    try {
+      localStorage.setItem(
+        STORAGE_KEY,
+        JSON.stringify({
+          pseudo: me,
+          room: myRoom,
+          pollId: poll !== null ? poll.id : null,
+          choice: myChoice,
+        })
+      );
+    } catch (error) {
+      // localStorage indisponible (navigation privée) : la session reste en mémoire.
+    }
   };
 
   const clearSession = () => {
-    localStorage.removeItem(STORAGE_KEY);
+    try {
+      localStorage.removeItem(STORAGE_KEY);
+    } catch (error) {
+      // localStorage indisponible : rien à nettoyer.
+    }
   };
 
   const setStatus = (message) => {
@@ -381,7 +396,11 @@
           poll = response.poll;
           results = normaliseResults(response.results, response.poll.choices);
           myChoice =
-            typeof response.myChoice === "string" ? response.myChoice : null;
+            typeof response.myChoice === "string"
+              ? response.myChoice
+              : session.pollId === response.poll.id
+                ? session.choice
+                : null;
           voted = myChoice !== null;
           renderPoll();
         } else {
@@ -477,6 +496,7 @@
       voted = true;
       renderPoll();
       setPollMessage("Vote enregistré ✅");
+      saveSession();
     });
   });
 
