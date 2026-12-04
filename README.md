@@ -38,6 +38,12 @@ du serveur), puis ouvrir :
 | Animateur | <http://localhost:3000/animator.html> |
 | Santé du serveur socket.io | <http://localhost:4000/health> |
 
+Le port hôte du client peut être changé avec `CLIENT_PORT` (défaut `3000`),
+par exemple `CLIENT_PORT=13000 docker compose up -d` → <http://localhost:13000>.
+Le serveur socket.io reste exposé sur `4000`, utilisé par le navigateur. Si le
+port hôte change, pensez à ajouter l'origine correspondante à `CLIENT_ORIGIN`
+(ex. `CLIENT_ORIGIN=http://localhost:3000,http://localhost:13000`).
+
 Pour tout arrêter :
 
 ```bash
