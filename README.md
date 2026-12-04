@@ -65,10 +65,11 @@ message explicite.
 
 ## Dépôt Git
 
-> ⚠️ **À personnaliser avant rendu** : remplacez l'URL ci-dessous par celle de
-> votre dépôt (exigence notée).
+Dépôt : <https://github.com/VincentG-C/tp2-wtr>
 
-Dépôt : <https://github.com/VOTRE-COMPTE/tp-websocket-sondages>
+```bash
+git clone git@github.com:VincentG-C/tp2-wtr.git
+```
 
 ## Structure du projet
 
