@@ -1,0 +1,19 @@
+{
+  "name": "sondages-live-client",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Serveur statique + pages participant / animateur du TP sondages en direct",
+  "type": "module",
+  "main": "src/server.js",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "smoke": "node scripts/smoke-test.mjs"
+  },
+  "dependencies": {
+    "express": "^5.1.0",
+    "socket.io-client": "^4.8.1"
+  }
+}

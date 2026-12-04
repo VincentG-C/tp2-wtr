@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sondages en direct — accueil</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/">Sondages en direct</a>
+      <span class="badge badge-muted">TP WebSocket</span>
+    </header>
+
+    <main class="layout">
+      <section class="hero">
+        <h1>Sondages en direct</h1>
+        <p>
+          Trois salles, des sondages ouverts par l'animateur et des résultats
+          mis à jour en temps réel via socket.io.
+        </p>
+      </section>
+
+      <section class="choices-grid">
+        <a class="choice-card" href="/participant.html">
+          <span class="emoji" aria-hidden="true">🙋</span>
+          <h2>Je suis participant</h2>
+          <p class="muted">
+            Choisissez un pseudo unique, rejoignez une salle et votez aux
+            sondages en direct.
+          </p>
+        </a>
+
+        <a class="choice-card" href="/animator.html">
+          <span class="emoji" aria-hidden="true">🎤</span>
+          <h2>Je suis animateur</h2>
+          <p class="muted">
+            Authentifiez-vous avec le token, ouvrez ou clôturez des sondages et
+            suivez le tableau de bord.
+          </p>
+        </a>
+      </section>
+
+      <p class="footer">
+        Serveur socket.io : port 4000 · Client : port 3000 · Données en mémoire
+      </p>
+    </main>
+  </body>
+</html>

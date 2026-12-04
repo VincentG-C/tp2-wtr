@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Participant — Sondages en direct</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/">Sondages en direct</a>
+      <span id="connection" class="badge badge-muted">Hors ligne</span>
+    </header>
+
+    <main class="layout">
+      <!-- F1 : connexion avec un pseudo unique -->
+      <section id="join-view" class="card">
+        <h1>Rejoindre la session</h1>
+        <p class="muted">
+          Choisissez un pseudo unique (2 à 20 caractères), puis votre salle.
+        </p>
+        <form id="join-form" class="stack" autocomplete="off">
+          <label for="pseudo">Pseudo</label>
+          <input
+            id="pseudo"
+            name="pseudo"
+            maxlength="20"
+            required
+            autocomplete="nickname"
+            placeholder="ex : Camille"
+          />
+          <button id="join-button" class="btn btn-primary" type="submit">
+            Rejoindre
+          </button>
+        </form>
+        <p id="join-error" class="alert alert-error" hidden></p>
+        <p id="join-status" class="status" role="status"></p>
+      </section>
+
+      <!-- F2 / F3 / F5 / F8 / B1 / B2 / B4 -->
+      <section id="app-view" class="layout-main" hidden>
+        <div class="card">
+          <div class="row-between">
+            <h1>Bonjour <span id="me">—</span></h1>
+            <button id="leave-button" class="btn btn-ghost btn-small" type="button">
+              Changer de pseudo
+            </button>
+          </div>
+          <div class="stack">
+            <label for="room">Ma salle</label>
+            <select id="room"></select>
+          </div>
+          <p id="status" class="status" role="status"></p>
+        </div>
+
+        <div class="grid-two">
+          <div class="card">
+            <h2>Sondage en cours</h2>
+            <p id="poll-empty" class="muted">
+              Aucun sondage ouvert dans cette salle pour l'instant.
+            </p>
+            <div id="poll" hidden>
+              <div class="row-between">
+                <h3 id="poll-question"></h3>
+                <span id="poll-state" class="badge badge-live">En direct</span>
+              </div>
+              <p id="poll-countdown" class="countdown" hidden></p>
+              <form id="poll-form">
+                <fieldset id="poll-choices" class="choices"></fieldset>
+                <button id="vote-button" class="btn btn-primary" type="submit">
+                  Voter
+                </button>
+              </form>
+              <p id="poll-message" class="status" role="status"></p>
+              <div id="poll-results" class="results"></div>
+              <p id="poll-total" class="muted"></p>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2>Présents dans la salle</h2>
+            <ul id="members" class="members"></ul>
+            <p id="members-empty" class="muted">Personne pour le moment.</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Messages de l'animateur</h2>
+          <ul id="messages" class="messages">
+            <li class="muted">Aucun message pour le moment.</li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <script src="/config.js"></script>
+    <script src="/vendor/socket.io/socket.io.min.js"></script>
+    <script src="/participant.js"></script>
+  </body>
+</html>

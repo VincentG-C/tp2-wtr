@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Animateur — Sondages en direct</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/">Sondages en direct</a>
+      <span id="connection" class="badge badge-muted">Hors ligne</span>
+    </header>
+
+    <main class="layout">
+      <!-- F4 : espace animateur protégé par token -->
+      <section id="auth-view" class="card">
+        <h1>Espace animateur</h1>
+        <p class="muted">
+          Saisissez le token animateur (voir <code>.env.example</code>) pour
+          accéder au pilotage des sondages.
+        </p>
+        <form id="auth-form" class="stack" autocomplete="off">
+          <label for="token">Token animateur</label>
+          <input
+            id="token"
+            name="token"
+            type="password"
+            required
+            placeholder="token-test-animateur"
+          />
+          <button id="auth-button" class="btn btn-primary" type="submit">
+            Se connecter
+          </button>
+        </form>
+        <p id="auth-error" class="alert alert-error" hidden></p>
+        <p id="auth-status" class="status" role="status"></p>
+      </section>
+
+      <!-- F5 / F6 / B3 / B4 -->
+      <section id="app-view" class="layout-main" hidden>
+        <div class="card">
+          <div class="row-between">
+            <h1>Pilotage des sondages</h1>
+            <span class="badge badge-live">Animateur authentifié</span>
+          </div>
+          <p id="animator-status" class="status" role="status"></p>
+        </div>
+
+        <div class="card">
+          <h2>Tableau de bord des salles (B3)</h2>
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Salle</th>
+                <th>Présents</th>
+                <th>Votants</th>
+                <th>Sondage</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="dashboard-body">
+              <tr>
+                <td colspan="5" class="muted">En attente des données…</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="grid-two">
+          <div class="card">
+            <h2>Ouvrir un sondage (F5)</h2>
+            <form id="open-form" class="stack" autocomplete="off">
+              <label for="open-room">Salle</label>
+              <select id="open-room"></select>
+
+              <label for="question">Question</label>
+              <input id="question" maxlength="240" required placeholder="Quel est votre langage préféré ?" />
+
+              <label>Choix (2 à 4)</label>
+              <input class="choice-input" id="choice-1" maxlength="80" required placeholder="Choix 1" />
+              <input class="choice-input" id="choice-2" maxlength="80" required placeholder="Choix 2" />
+              <input class="choice-input" id="choice-3" maxlength="80" placeholder="Choix 3 (optionnel)" />
+              <input class="choice-input" id="choice-4" maxlength="80" placeholder="Choix 4 (optionnel)" />
+
+              <label for="duration">Durée en secondes (B2, optionnel)</label>
+              <input id="duration" type="number" min="1" max="3600" placeholder="ex : 30" />
+
+              <button id="open-button" class="btn btn-primary" type="submit">
+                Ouvrir le sondage
+              </button>
+            </form>
+            <p id="open-status" class="status" role="status"></p>
+          </div>
+
+          <div class="card">
+            <h2>Message privé (B4)</h2>
+            <form id="dm-form" class="stack" autocomplete="off">
+              <label for="dm-room">Salle</label>
+              <select id="dm-room"></select>
+
+              <label for="dm-pseudo">Pseudo du participant</label>
+              <input id="dm-pseudo" maxlength="20" required placeholder="ex : Camille" />
+
+              <label for="dm-message">Message</label>
+              <textarea id="dm-message" rows="3" maxlength="500" required placeholder="Message visible uniquement par ce participant…"></textarea>
+
+              <button id="dm-button" class="btn btn-primary" type="submit">
+                Envoyer
+              </button>
+            </form>
+            <p id="dm-status" class="status" role="status"></p>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Résultats des sondages</h2>
+          <div id="polls" class="polls">
+            <p class="muted">Aucun sondage pour le moment.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="/config.js"></script>
+    <script src="/vendor/socket.io/socket.io.min.js"></script>
+    <script src="/animator.js"></script>
+  </body>
+</html>
