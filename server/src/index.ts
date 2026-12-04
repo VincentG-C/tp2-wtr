@@ -59,7 +59,7 @@ const CLIENT_ORIGINS = (process.env.CLIENT_ORIGIN ?? "http://localhost:3000")
   .filter((origin) => origin.length > 0);
 
 /* ------------------------------------------------------------------ */
-/* Helpers de validation (aucun `any`, payloads reçus en `unknown`)     */
+/* Helpers de validation (payloads reçus en `unknown`)                  */
 /* ------------------------------------------------------------------ */
 
 function isRecord(value: unknown): value is Record<string, unknown> {

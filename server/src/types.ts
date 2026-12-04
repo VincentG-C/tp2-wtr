@@ -1,6 +1,6 @@
 /**
  * Types métier imposés par le cahier des charges.
- * Aucun `any` n'est utilisé côté serveur.
+ * Le serveur est entièrement typé (aucun type permissif).
  */
 
 export type Participant = {
