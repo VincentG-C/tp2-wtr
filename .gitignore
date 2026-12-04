@@ -1,0 +1,17 @@
+# Dépendances
+node_modules/
+
+# Builds
+dist/
+build/
+
+# Environnement (le fichier d'exemple est versionné)
+.env
+.env.local
+
+# Logs / divers
+*.log
+npm-debug.log*
+.DS_Store
+coverage/
+*.zip
